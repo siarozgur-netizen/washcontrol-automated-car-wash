@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="620" viewBox="0 0 1500 620" role="img" aria-labelledby="title desc">
+<title id="title">WashControl proposed system architecture</title>
+<desc id="desc">A proposed signal and power architecture for a self-service car wash controller. It is not a wiring diagram.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101b2e"/><stop offset="1" stop-color="#111827"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8ea7c4"/></marker>
+  <style>
+    .title{font:700 32px ui-sans-serif,system-ui,sans-serif;fill:#f8fafc}
+    .sub{font:400 16px ui-sans-serif,system-ui,sans-serif;fill:#9fb1c7}
+    .head{font:700 17px ui-sans-serif,system-ui,sans-serif;fill:#f8fafc}
+    .body{font:400 14px ui-sans-serif,system-ui,sans-serif;fill:#b8c7d9}
+    .small{font:600 12px ui-sans-serif,system-ui,sans-serif;fill:#dbeafe;letter-spacing:1px}
+    .wire{stroke:#8ea7c4;stroke-width:3;fill:none;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="1500" height="620" rx="28" fill="url(#bg)"/>
+<rect x="48" y="46" width="8" height="56" rx="4" fill="url(#accent)"/>
+<text x="78" y="76" class="title">WASHCONTROL / PROPOSED SYSTEM ARCHITECTURE</text>
+<text x="78" y="108" class="sub">QR authorization · timed wash cycle · independent water and foam outputs</text>
+<text x="78" y="160" class="small">SIGNAL FLOW</text>
+
+<g>
+  <rect x="70" y="190" width="230" height="130" rx="18" fill="#17263b" stroke="#354a64"/>
+  <circle cx="105" cy="226" r="15" fill="#f59e0b"/><text x="105" y="231" text-anchor="middle" class="head" fill="#111827">1</text>
+  <text x="132" y="231" class="head">Authorization</text>
+  <text x="94" y="268" class="body">GM65 QR reader</text><text x="94" y="292" class="body">Payment input / offline rules TBD</text>
+
+  <path d="M304 255H370" class="wire"/>
+  <rect x="380" y="190" width="230" height="130" rx="18" fill="#17263b" stroke="#354a64"/>
+  <circle cx="415" cy="226" r="15" fill="#f59e0b"/><text x="415" y="231" text-anchor="middle" class="head" fill="#111827">2</text>
+  <text x="442" y="231" class="head">ESP32 controller</text>
+  <text x="404" y="268" class="body">Input handling</text><text x="404" y="292" class="body">Cycle state + timer</text>
+
+  <path d="M614 255H680" class="wire"/>
+  <rect x="690" y="190" width="230" height="130" rx="18" fill="#17263b" stroke="#354a64"/>
+  <circle cx="725" cy="226" r="15" fill="#f59e0b"/><text x="725" y="231" text-anchor="middle" class="head" fill="#111827">3</text>
+  <text x="752" y="231" class="head">Output interface</text>
+  <text x="714" y="268" class="body">Relay module planned</text><text x="714" y="292" class="body">Driver / isolation TBD</text>
+
+  <path d="M924 255H990" class="wire"/>
+  <rect x="1000" y="190" width="220" height="130" rx="18" fill="#17263b" stroke="#354a64"/>
+  <text x="1024" y="231" class="head">Wash functions</text>
+  <rect x="1024" y="252" width="82" height="34" rx="10" fill="#075985"/><text x="1065" y="274" text-anchor="middle" class="small">WATER</text>
+  <rect x="1118" y="252" width="82" height="34" rx="10" fill="#6b21a8"/><text x="1159" y="274" text-anchor="middle" class="small">FOAM</text>
+</g>
+
+<text x="78" y="382" class="small">OPERATOR INPUTS</text>
+<rect x="70" y="405" width="380" height="112" rx="16" fill="#17263b" stroke="#354a64"/>
+<text x="96" y="447" class="head">Water / foam selection</text><text x="96" y="478" class="body">Separate controls; exact panel layout TBD</text>
+<rect x="470" y="405" width="300" height="112" rx="16" fill="#17263b" stroke="#354a64"/>
+<text x="496" y="447" class="head">Stop input</text><text x="496" y="478" class="body">Returns outputs to inactive state</text>
+<path d="M260 402V352H495V324" class="wire"/>
+<path d="M620 402V350H495V324" class="wire"/>
+
+<text x="810" y="382" class="small">POWER DOMAINS / TO CONFIRM</text>
+<rect x="800" y="405" width="290" height="112" rx="16" fill="#17263b" stroke="#354a64"/>
+<text x="826" y="447" class="head">24 V field side</text><text x="826" y="478" class="body">Machine interface and actuators TBD</text>
+<rect x="1110" y="405" width="320" height="112" rx="16" fill="#17263b" stroke="#354a64"/>
+<text x="1136" y="447" class="head">5 V logic supply</text><text x="1136" y="478" class="body">Buck supply for controller / low-voltage I/O</text>
+<rect x="70" y="552" width="1360" height="34" rx="10" fill="#2a2430"/>
+<text x="750" y="574" text-anchor="middle" class="body" fill="#fcd34d">Concept architecture only — verify machine terminals, voltage levels, isolation, and protection before wiring.</text>
+</svg>
