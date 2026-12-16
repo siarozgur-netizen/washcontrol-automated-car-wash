@@ -70,6 +70,11 @@ Exact field wiring and the car-wash machine's enable terminals still need confir
 
 The project will grow into firmware, wiring references, enclosure drawings, and test notes as those artifacts are produced. Planned hardware and behavior are labeled as design intent until verified on the prototype.
 
+## Engineering notes
+
+- [System architecture](docs/system-architecture.md): functional sequence, state machine, hardware boundaries, and validation plan.
+- [Site interface checklist](docs/site-interface-checklist.md): field measurements and machine inputs to confirm before integration.
+
 ## About
 
 A personal embedded-systems project focused on practical automation, modular I/O, and a clear path from prototype design to field integration.
