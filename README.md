@@ -14,6 +14,10 @@
 
 ---
 
+![Proposed system architecture](docs/images/washcontrol-architecture.svg)
+
+> The block diagram is conceptual and is not a final wiring diagram.
+
 ## Overview
 
 WashControl explores a low-cost, modular controller for a self-service car wash. A customer authorizes a wash, selects water or foam, and the controller operates the selected output for a defined time. The design also includes a stop control, status indicators, and a usage counter.
